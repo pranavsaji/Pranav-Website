@@ -1,7 +1,5 @@
-import { projects, projectCategories } from "@/lib/data";
+import { projectCategories, type Project } from "@/lib/data";
 import { ACCENT, Accent } from "@/lib/projectStyles";
-
-type Project = (typeof projects)[number];
 
 const catBySlug = Object.fromEntries(projectCategories.map((c) => [c.slug, c]));
 
@@ -34,7 +32,7 @@ export default function ProjectCard({ project: p }: { project: Project }) {
           <span className={`w-1.5 h-1.5 rounded-full ${a.dot}`} />
           {cat?.name}
         </span>
-        {"featured" in p && p.featured && (
+        {p.featured && (
           <span className="text-[10px] font-semibold uppercase tracking-wider text-amber-300/90">
             ★ Featured
           </span>
@@ -62,9 +60,9 @@ export default function ProjectCard({ project: p }: { project: Project }) {
           {p.language}
         </span>
         <div className="ml-auto flex items-center gap-3">
-          {"demo" in p && p.demo && (
+          {p.demo && (
             <a
-              href={p.demo as string}
+              href={p.demo}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 text-xs font-medium text-emerald-300 hover:text-emerald-200 transition-colors"
@@ -72,14 +70,16 @@ export default function ProjectCard({ project: p }: { project: Project }) {
               <ExternalIcon /> Live
             </a>
           )}
-          <a
-            href={p.repo}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-xs font-medium text-slate-400 hover:text-white transition-colors"
-          >
-            <GitHubIcon /> Code
-          </a>
+          {p.repo && (
+            <a
+              href={p.repo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-xs font-medium text-slate-400 hover:text-white transition-colors"
+            >
+              <GitHubIcon /> Code
+            </a>
+          )}
         </div>
       </div>
     </article>

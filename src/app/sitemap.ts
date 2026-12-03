@@ -5,17 +5,18 @@ import { projectCategories } from "@/lib/data";
 // Real last-modified dates. Update a page's date when its content meaningfully
 // changes — emitting `new Date()` on every build makes Google ignore the field.
 const PAGE_DATES: Record<string, string> = {
-  "": "2026-06-11",
+  "": "2026-12-03",
   "/about": "2026-07-19",
   "/ai": "2026-07-19",
   "/experience": "2026-05-22",
-  "/projects": "2026-07-16",
+  "/projects": "2026-12-03",
   "/ai-security": "2026-06-09",
   "/skills": "2026-05-22",
   "/recognitions": "2026-08-03",
   "/research": "2026-05-22",
   "/writing": "2026-08-03",
-  "/videos": "2026-11-15",
+  "/videos": "2026-12-03",
+  "/channels": "2026-12-03",
   "/contact": "2026-05-22",
 };
 
@@ -36,6 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/recognitions": 0.8,
     "/writing": 0.8,
     "/videos": 0.8,
+    "/channels": 0.85,
     "/research": 0.7,
     "/contact": 0.7,
   };

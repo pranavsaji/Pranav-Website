@@ -1,45 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-// The videos come from Pranav Innovates' own feed (pranavinnovates.com/videos.json, written by Video Studio when a
-// video goes live), so this page stays current without a redeploy: Vercel refreshes it every 6 hours.
+import { getVideos, videoDay as day, videoSchema, type Video } from "@/lib/videos";
+import { channel } from "@/lib/data";
+
+// Vercel refreshes this page from the channel feed every 6 hours (must be a literal for Next).
 export const revalidate = 21600;
 
-const FEEDS = ["https://pranavinnovates.com/videos.json", "https://pranavinnovates.pages.dev/videos.json"];
 const CHANNEL = {
-  youtube: "https://www.youtube.com/@PranavInnovates",
-  instagram: "https://www.instagram.com/pranavinnovates/",
+  youtube: channel.links[0].url,
+  instagram: channel.links[1].url,
   site: "https://pranavinnovates.com/videos/",
 };
-
-type Video = {
-  title: string;
-  url: string;
-  series: string | null;
-  published: string | null;
-  summary: string;
-  youtube: string | null;
-  thumbnail: string | null;
-  instagram: string | null;
-};
-
-async function getVideos(): Promise<Video[]> {
-  for (const feed of FEEDS) {
-    try {
-      const r = await fetch(feed, { next: { revalidate } });
-      if (!r.ok) continue;
-      const data = await r.json();
-      if (Array.isArray(data?.videos)) {
-        return data.videos.filter(
-          (v: Video) => typeof v?.title === "string" && typeof v?.url === "string" && v.url.startsWith("https://"),
-        );
-      }
-    } catch {
-      // try the next feed
-    }
-  }
-  return [];
-}
 
 export const metadata: Metadata = {
   title: "Videos - Pranav Saji | Pranav Innovates: AI News, Dev Tools & AI Papers Explained",
@@ -63,12 +35,6 @@ const breadcrumb = {
   ],
 };
 
-function day(v: Video) {
-  if (!v.published) return "";
-  const d = new Date(v.published);
-  return isNaN(d.getTime()) ? "" : d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "America/Los_Angeles" });
-}
-
 export default async function Videos() {
   const videos = await getVideos();
   const groups = new Map<string, Video[]>();
@@ -80,7 +46,7 @@ export default async function Videos() {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: "Pranav Innovates videos by Pranav Saji",
-    itemListElement: videos.slice(0, 50).map((v, i) => ({ "@type": "ListItem", position: i + 1, url: v.url, name: v.title })),
+    itemListElement: videos.slice(0, 50).map((v, i) => ({ "@type": "ListItem", position: i + 1, item: videoSchema(v) })),
   };
 
   return (
@@ -163,7 +129,8 @@ export default async function Videos() {
       <section className="section-sm">
         <div className="container">
           <div className="flex flex-wrap gap-3">
-            <Link href="/writing" className="btn btn-primary">Writing & Press</Link>
+            <Link href="/channels" className="btn btn-primary">All channels</Link>
+            <Link href="/writing" className="btn btn-outline">Writing & Press</Link>
             <Link href="/contact" className="btn btn-outline">Get in touch</Link>
           </div>
         </div>

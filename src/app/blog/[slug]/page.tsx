@@ -74,7 +74,8 @@ export default async function BlogPostPage({ params }: Props) {
     headline: post.title,
     description: post.excerpt,
     datePublished: post.date,
-    dateModified: post.date,
+    dateModified: post.updated ?? post.date,
+    wordCount: (post.content ?? "").replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length,
     keywords: post.tags.join(", "),
     articleSection: post.category,
     inLanguage: "en-US",
@@ -91,7 +92,7 @@ export default async function BlogPostPage({ params }: Props) {
     },
     image: {
       "@type": "ImageObject",
-      url: "https://pranav-saji.com/og-image.png",
+      url: `${url}/opengraph-image`,
       width: 1200,
       height: 630,
     },

@@ -16,6 +16,7 @@ export interface BlogPost {
   readTime: string;
   featured: boolean;
   canonical?: string;
+  updated?: string;
   content?: string;
 }
 
@@ -42,6 +43,7 @@ export function getPostBySlug(slug: string): BlogPost {
     readTime: data.readTime ?? "5 min read",
     featured: data.featured ?? false,
     canonical: data.canonical ?? undefined,
+    updated: data.updated ?? undefined,
     content,
   };
 }

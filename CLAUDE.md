@@ -15,13 +15,17 @@ Personal portfolio site for Pranav Saji (AI Leader, SF Bay Area) — deployed at
 |------|---------|
 | `src/lib/data.ts` | Single source of truth — all content (experiences, stats, skills, recognitions, publications, `projects`, `projectCategories`, `symosisProjects`, `certifications` — the last supports optional `note` (score/highlight) and `url` (credential link), both rendered on /about and /recognitions) |
 | `src/lib/projectStyles.ts` | `ACCENT` (Tailwind class strings per accent color) + `DOMAIN_ICON` (SVG path per domain slug) — a new project domain needs entries in both |
-| `src/app/projects/` | Projects hub (67 open-source + 24 Symosis = "90+"), per-domain SEO pages at `/projects/[domain]` (9 domains incl. `systems`), all derived from `projectCategories` |
+| `src/app/projects/` | Projects hub (79 open-source + 24 Symosis = "100+"; newest builds lead the `projects` array; `repo` is optional for private-source products, which show only a Live link), per-domain SEO pages at `/projects/[domain]` (9 domains incl. `systems`), all derived from `projectCategories` |
 | `src/app/globals.css` | Global styles, custom classes (`.card`, `.btn`, `.stat-card`, `.text-gradient`, `.tag`) |
 | `src/app/layout.tsx` | Root layout — fonts, Nav, Footer |
 | `src/app/page.tsx` | Home: hero, stats strip, featured experience, skills preview, FAQ, CTA |
 | `src/app/ai/page.tsx` | SEO pillar page — "Pranav Saji AI Leader & Expert" hub targeting "pranav ai"; pillars, stats, post list, FAQ, Connect-with-Pranav block; ProfilePage + FAQPage schema. In nav as "AI" |
 | `src/app/ai-security/page.tsx` | SEO pillar page — "Pranav Saji AI Security Expert" hub; auto-links all AI-security blog posts (cluster), ProfilePage + FAQPage schema. Linked from /ai (not in nav) |
-| `src/components/Nav.tsx` | Top nav with "Get in touch" CTA |
+| `src/components/Nav.tsx` | Top nav with "Get in touch" CTA ("Channels" replaced "Videos" in the nav; /videos is linked from /channels and the footer) |
+| `src/app/channels/page.tsx` | Channels hub: Pranav Innovates (`channel` in data.ts: handles, series), latest 6 videos, `writingChannels`, FAQ; CreativeWorkSeries + FAQPage schema |
+| `src/lib/videos.ts` | Shared fetch of the Pranav Innovates feed (pranavinnovates.com/videos.json) + VideoObject schema, used by /videos and /channels (revalidate 6h) |
+| `src/lib/llms.ts` | Builds /llms.txt (identity, key pages, latest 12 projects, channel, posts); /llms-full.txt appends every post's full text |
+| `src/app/robots.ts` | Allows all crawlers and names the AI search/answer bots explicitly; disallows /api/ |
 | `src/app/*/page.tsx` | Sub-pages: about, experience, ai-security, skills, recognitions, research, writing, blog, contact |
 
 ## CLI / Entry Points
@@ -38,7 +42,13 @@ npm run lint     # ESLint
 - Color system: `#040d1e` navy background; blue-indigo gradient (`#3b82f6 → #6366f1 → #0ea5e9`) for `.text-gradient`; trust-building deep navy matches LinkedIn/IBM aesthetic
 - No `node_modules` present in repo — run `npm install` before `npm run dev`
 - Projects tab mirrors github.com/pranavsaji (82 repos): all substantive repos are in `data.ts`; test/fork/profile repos (claude-test, rufus, churntest, fluttertest*, Course, portfolio forks, tipcalculator, older portfolios, Java-Project) deliberately excluded
-- Project counts ("90+") are hardcoded in `/projects` metadata + `llms.txt` — update both when adding projects; bump `/projects` date in `sitemap.ts`
+- Project counts ("100+") are hardcoded in `/projects` metadata + `llms.txt` — update both when adding projects; bump `/projects` date in `sitemap.ts`
+
+## Daily blog automation
+- Cloud scheduled task (claude.ai/code/routines) runs daily, follows `workflows/daily_blog_post.md`, pushes one post to a `claude/daily-post-YYYY-MM-DD` branch
+- `.github/workflows/publish-daily-post.yml` checks the branch only touches `content/blog/`, runs `tools/check_post.mjs` + build, fast-forwards to `main`, pings IndexNow
+- `node tools/check_post.mjs <post.md>` is the quality gate (sources, internal link, no em dashes, length, manifest); `--all` checks house style on every post
+- To change what posts cover, edit `workflows/daily_blog_post.md`, not the schedule
 
 ## Git / Deploy
 - Remote: `git@github.com:pranavsaji/Pranav-Website.git` (branch: `main`)
@@ -66,4 +76,4 @@ One file per Qwoted journalist opportunity. Named `NNN-short-description-reporte
 Convention: never write a new pitch without creating a corresponding file here first.
 
 ## Last Updated
-2026-07-19
+2026-12-03

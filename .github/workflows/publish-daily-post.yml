@@ -1,0 +1,72 @@
+# Publishes a daily blog post that the scheduled Claude Code agent pushed to a claude/daily-post-* branch.
+# The branch may only add or change blog content; the post must pass tools/check_post.mjs and the site must build.
+# Then it is fast-forwarded onto main (Vercel deploys main) and the new URL is sent to IndexNow.
+name: Publish daily post
+
+on:
+  push:
+    branches: ["claude/daily-post-*"]
+
+concurrency:
+  group: publish-daily-post
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Rebase onto the latest main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git rebase origin/main
+
+      - name: Only blog content may change
+        id: diff
+        run: |
+          changed=$(git diff --name-only origin/main...HEAD)
+          echo "Changed files:"; echo "$changed"
+          bad=$(echo "$changed" | grep -vE '^content/blog/[a-z0-9-]+\.md$|^content/blog/_manifest\.json$' || true)
+          if [ -n "$bad" ]; then echo "::error::Branch changes files outside content/blog: $bad"; exit 1; fi
+          posts=$(git diff --name-only --diff-filter=A origin/main...HEAD | grep -E '^content/blog/[a-z0-9-]+\.md$' || true)
+          if [ -z "$posts" ]; then echo "::error::No new post in this branch"; exit 1; fi
+          echo "posts=$(echo $posts | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
+
+      - run: npm ci
+
+      - name: Check post quality
+        run: node tools/check_post.mjs ${{ steps.diff.outputs.posts }}
+
+      - name: Build
+        run: npm run build
+
+      - name: Publish to main
+        run: |
+          git push origin HEAD:main
+          git push origin --delete "${GITHUB_REF_NAME}" || true
+
+      - name: Ping IndexNow once the post is live
+        run: |
+          urls=""
+          for f in ${{ steps.diff.outputs.posts }}; do
+            slug=$(basename "$f" .md); url="https://pranav-saji.com/blog/$slug"; urls="$urls $url"
+            for i in $(seq 1 30); do
+              code=$(curl -s -o /dev/null -w '%{http_code}' "$url"); [ "$code" = "200" ] && break; sleep 20
+            done
+            echo "$url -> $code"
+          done
+          node tools/indexnow.mjs $urls https://pranav-saji.com/blog https://pranav-saji.com/sitemap.xml || echo "IndexNow ping failed (non-fatal)"

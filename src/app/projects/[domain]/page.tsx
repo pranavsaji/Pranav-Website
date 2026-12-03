@@ -81,10 +81,10 @@ export default async function DomainPage({ params }: Props) {
         "@type": "ListItem",
         position: i + 1,
         item: {
-          "@type": "SoftwareSourceCode",
+          "@type": p.repo ? "SoftwareSourceCode" : "SoftwareApplication",
           name: p.name,
           description: p.description,
-          codeRepository: p.repo,
+          ...(p.repo ? { codeRepository: p.repo } : {}),
           programmingLanguage: p.language,
           author: { "@type": "Person", "@id": `${BASE}/#pranav-saji`, name: "Pranav Saji" },
           ...(("demo" in p && p.demo) ? { url: p.demo } : {}),

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { stats, experiences, skillCategories, projects, symosisProjects } from "@/lib/data";
+import { stats, experiences, skillCategories, projects, symosisProjects, channel } from "@/lib/data";
+import ProjectCard from "@/components/ProjectCard";
 import DomainTiles from "@/components/DomainTiles";
 
 export const metadata: Metadata = {
@@ -223,6 +224,13 @@ export default function Home() {
             systems. Pick a domain to explore the work.
           </p>
 
+          <h3 className="text-white font-semibold text-sm uppercase tracking-wider mb-4">Recently shipped</h3>
+          <div className="grid md:grid-cols-3 gap-5 mb-10">
+            {projects.slice(0, 3).map((p) => (
+              <ProjectCard key={p.slug} project={p} />
+            ))}
+          </div>
+
           <DomainTiles compact />
 
           <div className="mt-10 flex flex-wrap gap-3">
@@ -235,6 +243,27 @@ export default function Home() {
             <Link href="/projects#symosis" className="btn btn-outline">
               Symosis Security Suite
             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Channel ─────────────────────────────────── */}
+      <section className="section-sm">
+        <div className="container">
+          <div className="card p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+            <div className="max-w-2xl">
+              <p className="text-blue-400 text-xs font-semibold uppercase tracking-wider mb-2">Watch</p>
+              <h2 className="heading-md text-white mb-2">
+                {channel.name} <span className="text-slate-500 text-base font-normal">{channel.handle}</span>
+              </h2>
+              <p className="text-slate-400 text-sm leading-relaxed">{channel.about}</p>
+            </div>
+            <div className="flex flex-wrap gap-3 shrink-0">
+              <a href={channel.links[0].url} target="_blank" rel="noopener noreferrer me" className="btn btn-primary">
+                YouTube
+              </a>
+              <Link href="/channels" className="btn btn-outline">All channels</Link>
+            </div>
           </div>
         </div>
       </section>

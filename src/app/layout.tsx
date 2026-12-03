@@ -108,7 +108,7 @@ const siteSchema = {
       mainEntity: { "@id": "https://pranav-saji.com/#pranav-saji" },
       about: { "@id": "https://pranav-saji.com/#pranav-saji" },
       dateCreated: "2024-01-01T00:00:00Z",
-      dateModified: "2026-05-22T00:00:00Z",
+      dateModified: "2026-12-03T00:00:00Z",
       breadcrumb: {
         "@type": "BreadcrumbList",
         itemListElement: [
@@ -134,8 +134,8 @@ const siteSchema = {
         caption: "Pranav Saji - AI Leader and Tech Entrepreneur in San Francisco Bay Area",
       },
       description:
-        "AI Leader, Tech Entrepreneur, and Full-Stack Engineer based in San Francisco Bay Area. Head of AI Security at Symosis Security, Machine Learning Consultant at LinkedIn. $50M+ in business impact. MS Computer Science from Illinois Institute of Technology.",
-      jobTitle: ["Head of AI Security", "Machine Learning Consultant", "Tech Entrepreneur"],
+        "AI Leader, Tech Entrepreneur, and Full-Stack Engineer based in San Francisco Bay Area. Head of AI Security at Symosis Security, Machine Learning Consultant at LinkedIn. $50M+ in business impact. Builder of Threatline, Exorcist 98 and Quartermaster AI, and creator of the Pranav Innovates tech channel on YouTube and Instagram. MS Computer Science from Illinois Institute of Technology.",
+      jobTitle: ["Head of AI Security", "Machine Learning Consultant", "Tech Entrepreneur", "Creator of Pranav Innovates"],
       nationality: { "@type": "Country", name: "India" },
       birthPlace: {
         "@type": "Place",
@@ -208,6 +208,7 @@ const siteSchema = {
         { "@type": "WebPage", "@id": "https://pranav-saji.com/ai#page" },
         { "@type": "WebPage", url: "https://pranav-saji.com/ai-security" },
         { "@type": "Blog", "@id": "https://pranav-saji.com/blog" },
+        { "@type": "CreativeWorkSeries", "@id": "https://pranav-saji.com/channels#pranav-innovates" },
       ],
       email: "pranavs.mec@gmail.com",
       sameAs: [
@@ -219,6 +220,9 @@ const siteSchema = {
         "https://medium.com/@pranavsaji",
         "https://x.com/PranavInnovates",
         "https://www.youtube.com/channel/UCSSgLP-Jz11cwOQA3ILwR8w",
+        "https://www.youtube.com/@PranavInnovates",
+        "https://pranavinnovates.com",
+        "https://hackernoon.com/u/pranavsaji",
         "https://www.instagram.com/pranavinnovates/",
         "https://sessionize.com/Pranav-Saji/",
         "https://dev.to/pranav_saji",
@@ -229,6 +233,12 @@ const siteSchema = {
       ],
       knowsAbout: [
         "AI Security",
+        "AI Agent Security",
+        "AI Threat Modeling",
+        "Agentic Payments",
+        "Voice AI Agents",
+        "WebXR",
+        "LLM Evaluation",
         "LLM Security",
         "AI Application Security",
         "Prompt Injection",

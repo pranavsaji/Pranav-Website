@@ -200,7 +200,7 @@ Requirements:
 Return the complete markdown file content starting with the --- frontmatter block."""
 
     message = client.messages.create(
-        model="claude-opus-4-7",
+        model="claude-opus-5-5",
         max_tokens=4096,
         system=SYSTEM_PROMPT,
         messages=[{"role": "user", "content": user_prompt}],

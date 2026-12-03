@@ -9,14 +9,77 @@ export const siteConfig = {
   github: "https://github.com/pranavsaji",
   qwoted: "https://app.qwoted.com/sources/pranav-saji?utm_source=profile-sidebar",
   newsletter: "https://www.linkedin.com/newsletters/7468174182753820672/",
+  youtube: "https://www.youtube.com/@PranavInnovates",
+  instagram: "https://www.instagram.com/pranavinnovates/",
+  x: "https://x.com/PranavInnovates",
+  channelSite: "https://pranavinnovates.com",
+  medium: "https://medium.com/@pranavsaji",
+  devto: "https://dev.to/pranav_saji",
+  hackernoon: "https://hackernoon.com/u/pranavsaji",
   location: "San Francisco Bay Area",
 };
+
+// Pranav Innovates: the video channel. Series mirror the channel's own line-up (video-studio app/library.py).
+export const channel = {
+  name: "Pranav Innovates",
+  handle: "@PranavInnovates",
+  about:
+    "Pranav Saji's tech channel on YouTube and Instagram: the day's tech news, developer tools ranked and tested, AI research papers explained, and AI lessons in under three minutes. Every video lists its sources.",
+  links: [
+    { label: "YouTube", handle: "@PranavInnovates", url: "https://www.youtube.com/@PranavInnovates" },
+    { label: "Instagram", handle: "@pranavinnovates", url: "https://www.instagram.com/pranavinnovates/" },
+    { label: "X", handle: "@PranavInnovates", url: "https://x.com/PranavInnovates" },
+    { label: "Guides & sources", handle: "pranavinnovates.com", url: "https://pranavinnovates.com" },
+  ],
+  series: [
+    {
+      name: "Daily Tech News",
+      format: "Short, 9:16",
+      cadence: "Daily",
+      about: "The day's most important tech and AI stories in under a minute, each with its sources.",
+    },
+    {
+      name: "Dev Tools Ranked",
+      format: "Short, 9:16",
+      cadence: "Regular",
+      about: "Developer tools ranked after testing them on my own laptop, with step-by-step guides on pranavinnovates.com.",
+    },
+    {
+      name: "Research Paper Explanation",
+      format: "Long, 16:9",
+      cadence: "Regular",
+      about: "New AI research papers explained clearly: what they found, how, and why it matters for people building AI.",
+    },
+    {
+      name: "Learn AI in Under 3 Minutes",
+      format: "Lesson, 16:9 + Reel",
+      cadence: "Regular",
+      about: "Short lessons on core AI ideas, from embeddings to agents, for engineers and curious non-engineers alike.",
+    },
+    {
+      name: "Tech Shorts & Explainers",
+      format: "Short, 9:16",
+      cadence: "Regular",
+      about: "Quick explainers on the tools, launches and security incidents everyone is talking about.",
+    },
+  ],
+};
+
+// Where Pranav publishes in writing. Shown on /channels; also in the Person schema's sameAs.
+export const writingChannels = [
+  { name: "Blog", detail: "Daily posts on AI and AI security", url: "https://pranav-saji.com/blog" },
+  { name: "LinkedIn newsletter", detail: "AI leadership and security, in depth", url: "https://www.linkedin.com/newsletters/7468174182753820672/" },
+  { name: "HackerNoon", detail: "Named a top 5 AI/ML writer", url: "https://hackernoon.com/u/pranavsaji" },
+  { name: "Medium", detail: "Technical deep-dives", url: "https://medium.com/@pranavsaji" },
+  { name: "DEV Community", detail: "Developer-focused write-ups", url: "https://dev.to/pranav_saji" },
+  { name: "RSS feed", detail: "Every blog post, as it ships", url: "https://pranav-saji.com/feed.xml" },
+];
 
 export const experiences = [
   {
     company: "Symosis Security",
     role: "Head of AI Security",
-    period: "Feb 2026 - Present",
+    period: "Dec 2024 - Present",
     location: "San Francisco Bay Area",
     current: true,
     points: [
@@ -343,8 +406,176 @@ export const projectCategories = [
   },
 ];
 
+export type Project = {
+  name: string;
+  slug: string;
+  category: string;
+  tagline: string;
+  description: string;
+  tags: string[];
+  language: string;
+  repo?: string;
+  demo?: string;
+  year: number;
+  featured?: boolean;
+};
+
 // Curated from github.com/pranavsaji. `repo` is the source; `demo` is a live deployment where one exists.
-export const projects = [
+// A product whose source is private has no `repo`; its card links to the live site only.
+export const projects: Project[] = [
+  // ===== Latest builds (Q4 2026), newest first =====
+  {
+    name: "Threatline",
+    slug: "threatline",
+    category: "ai-security",
+    tagline: "Security review that gates Jira Done and the merge",
+    description:
+      "Every Jira work item gets a cited AI threat model, and the threats that matter become requirements. Neither the Done transition nor the Bitbucket/GitHub merge goes through until each one is verified or its risk is accepted by someone allowed to accept it. On real Kubernetes designs that later got a CVE it caught 80.6% of 72 risks, and its fix checker passed 0 false fixes out of 22.",
+    tags: ["AI Threat Modeling", "Secure SDLC", "Jira", "DevSecOps"],
+    language: "TypeScript",
+    repo: "https://github.com/pranavsaji/threatline",
+    year: 2026,
+    featured: true,
+  },
+  {
+    name: "Exorcist 98",
+    slug: "exorcist-98",
+    category: "ai-security",
+    tagline: "The 90s antivirus, resurrected for AI coding agents",
+    description:
+      "Scans a repository for hidden instructions and risky agent settings in the files seven coding agents read, using 54 open YAML virus definitions, and runs a Shield between your agent and its MCP servers that pins every tool, blocks rug pulls and secret exfiltration, and keeps a tamper-evident hash-chained log. Kiroween 2026 entry with 4,000+ tests.",
+    tags: ["AI Agent Security", "MCP Security", "Prompt Injection", "Kiro"],
+    language: "TypeScript",
+    repo: "https://github.com/pranavsaji/exorcist-98",
+    demo: "https://exorcist-98.vercel.app",
+    year: 2026,
+    featured: true,
+  },
+  {
+    name: "Exorcist 98 for Kiro Crew",
+    slug: "exorcist-98-crew",
+    category: "ai-security",
+    tagline: "A nightly sentry agent that patrols your workspace",
+    description:
+      "A Kiro Crew app that scans watched project folders every night with the Exorcist 98 scanner, reports MCP tools whose descriptions changed after approval, and quarantines flagged files on request. The sentry agent reports through one read-only tool and never sees the scanned text, so a hijack attempt cannot reach it.",
+    tags: ["Agent Security", "Kiro Crew", "MCP", "Scheduled Agents"],
+    language: "TypeScript",
+    repo: "https://github.com/pranavsaji/exorcist-98-crew",
+    year: 2026,
+  },
+  {
+    name: "Quartermaster AI + TrustRail",
+    slug: "quartermaster-ai",
+    category: "agentic",
+    tagline: "Autonomous purchasing for small businesses. The AI can be fooled, the money can't",
+    description:
+      "An AI purchasing assistant for restaurants that forecasts stock, researches suppliers and proposes carts, paired with TrustRail, a payment guard that checks every order against the owner's rules in code, signs the approved cart and re-checks it before PayPal captures. In a simulated hijack, 0 of 28,000 attack attempts moved money outside the rules. Built for the PayPal AI Hackathon 2026.",
+    tags: ["Agentic Payments", "PayPal", "AI Security", "Policy Engine"],
+    language: "TypeScript",
+    repo: "https://github.com/pranavsaji/quartermaster-ai",
+    demo: "https://quartermaster-web-o0df.onrender.com",
+    year: 2026,
+    featured: true,
+  },
+  {
+    name: "Lingo Pal VR",
+    slug: "lingo-pal-vr",
+    category: "applied-ml",
+    tagline: "Speak French at seven Paris shop counters in WebXR",
+    description:
+      "A hands-first French-learning app for Meta Quest built on Meta's Immersive Web SDK. An AI shopkeeper powered by Claude, using tools the game validates, serves your order, counts your change aloud, tests you with wrong change and plans tomorrow's practice from your weak words. Entry for the Meta VR Start Developer Competition 2026.",
+    tags: ["WebXR", "Meta Quest", "Language Learning", "Claude"],
+    language: "TypeScript",
+    repo: "https://github.com/pranavsaji/lingo-pal-vr",
+    demo: "https://lingo-pal-vr.vercel.app",
+    year: 2026,
+  },
+  {
+    name: "Lingo Pal",
+    slug: "lingo-pal",
+    category: "applied-ml",
+    tagline: "Learn French from A1 to C2 with an AI tutor",
+    description:
+      "A complete French course: lessons, a frequency-ranked word bank, spaced review, DELF and DALF practice papers, a conjugation trainer, pronunciation and listening drills, writing correction and AI conversation partners with hands-free talking. Passwordless accounts sync progress across devices.",
+    tags: ["EdTech", "Language Learning", "AI Tutor", "Spaced Repetition"],
+    language: "TypeScript",
+    demo: "https://lingopal-seven.vercel.app",
+    year: 2026,
+  },
+  {
+    name: "IELTS Helper",
+    slug: "ielts-helper",
+    category: "applied-ml",
+    tagline: "IELTS Academic and General Training prep with AI marking",
+    description:
+      "Full mock tests, Reading and Listening drills, AI-marked Writing and Speaking and a personal study plan for both IELTS tests, tuned to the band each learner needs (for example CLB 10 for Canadian immigration).",
+    tags: ["EdTech", "IELTS", "AI Grading", "Speech"],
+    language: "TypeScript",
+    demo: "https://ielts-helper-five.vercel.app",
+    year: 2026,
+  },
+  {
+    name: "Talktomyhand",
+    slug: "talktomyhand",
+    category: "devtools",
+    tagline: "Voice dictation for Mac: hold fn, speak, get clean text",
+    description:
+      "A native, Apple-notarized macOS app. Hold fn to dictate into any app and AI cleanup removes fillers, applies self-corrections and formats lists, numbers and emails. Includes an on-device mode where audio never leaves the Mac, a personal dictionary, Command Mode for editing selected text by voice, and a Homebrew tap.",
+    tags: ["macOS", "Swift", "Speech-to-Text", "Productivity"],
+    language: "Swift",
+    repo: "https://github.com/pranavsaji/talktomyhand-releases",
+    demo: "https://talktomyhand-api.vercel.app",
+    year: 2026,
+  },
+  {
+    name: "Decisions API Benchmark",
+    slug: "decisions-api-benchmark",
+    category: "enterprise",
+    tagline: "OpenAI's Decisions API vs the Responses API, measured",
+    description:
+      "An open benchmark of OpenAI's beta Decisions API against the Responses API on the same model for intent routing, prompt-injection screening and a third classification task, with a trained small model and a plain logistic-regression control on the same examples. Reports accuracy, calibration, latency and cost side by side.",
+    tags: ["LLM Evaluation", "OpenAI", "Benchmarking", "Classification"],
+    language: "Python",
+    repo: "https://github.com/pranavsaji/decisions-api-benchmark",
+    year: 2026,
+  },
+  {
+    name: "Lesion Check",
+    slug: "lesion-check",
+    category: "healthcare",
+    tagline: "Testing OpenAI's Decisions API on skin-cancer images",
+    description:
+      "A benign-vs-malignant skin-lesion classifier evaluated on 500 images from the public HAM10000 dataset, compared head to head with the Responses API on the same model, with a web UI showing every result. The Decisions API was about 22 times faster, and the write-up is candid that neither endpoint was accurate enough for clinical use. Research demonstration only.",
+    tags: ["Medical Imaging", "Model Evaluation", "OpenAI", "HAM10000"],
+    language: "Python",
+    repo: "https://github.com/pranavsaji/cancer-detection",
+    year: 2026,
+  },
+  {
+    name: "Caseline",
+    slug: "caseline",
+    category: "agentic",
+    tagline: "An AI intake employee for law firms",
+    description:
+      "A voice agent that answers calls in a natural voice, qualifies leads against each firm's rules, books consults and syncs structured records into Clio, Filevine or Litify. The same brain handles SMS and email threads and chases webform leads within seconds under TCPA rules. Built on LiveKit Agents with Deepgram, Cartesia and health-checked provider failover; a 50-call load test passed.",
+    tags: ["Voice AI", "LiveKit", "Legal Tech", "Lead Qualification"],
+    language: "Python",
+    repo: "https://github.com/pranavsaji/caseline",
+    year: 2026,
+  },
+  {
+    name: "Document Signer",
+    slug: "document-signing-app",
+    category: "devtools",
+    tagline: "A minimal e-signature app that exports signed PDFs",
+    description:
+      "Upload a PDF or load one by URL, draw or type a signature, place, drag and resize fields on any page, and export a flattened signed PDF. Built with Next.js, Zustand, react-pdf and pdf-lib.",
+    tags: ["Next.js", "PDF", "E-Signature", "TypeScript"],
+    language: "TypeScript",
+    repo: "https://github.com/pranavsaji/document-signing-app",
+    year: 2025,
+  },
+
   // ===== AI Security & Governance =====
   {
     name: "Attack Surface Intel",

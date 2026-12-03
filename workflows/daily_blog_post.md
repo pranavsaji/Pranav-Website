@@ -2,9 +2,9 @@
 
 Run once a day by a scheduled Claude Code agent (cloud routine). It researches the last 24 to 72 hours of AI and AI-security
 news, writes one original post in Pranav's voice, checks it, and pushes it to a `claude/daily-post-YYYY-MM-DD` branch.
-The GitHub Action `.github/workflows/publish-daily-post.yml` then re-runs the checker and the build, fast-forwards the
-post onto `main` (Vercel deploys `main`), deletes the branch and pings IndexNow. That branch may only touch
-`content/blog/`; anything else makes the Action refuse to publish.
+The GitHub Action `.github/workflows/publish-daily-post.yml` (runs every 30 minutes from `main`) copies only the new post
+and its manifest entry onto `main`, re-runs the checker and the build, commits, and pings IndexNow; Vercel deploys
+`main`. A branch that touches anything outside `content/blog/` or fails a check is renamed `claude/rejected-post-*`.
 
 Edit this file to change what the daily post covers; the schedule itself only says "follow workflows/daily_blog_post.md".
 
@@ -66,14 +66,14 @@ publishing a thin or wrong post. Google treats mass-produced, unoriginal AI page
     `git checkout -b claude/daily-post-$(TZ=America/Los_Angeles date +%F)`
     `git add content/blog/<slug>.md content/blog/_manifest.json`
     `git commit -m "blog: <title>"` and `git push -u origin HEAD`.
-11. **Confirm.** The Action publishes within a few minutes. If `gh` is available, `gh run list --workflow "Publish daily post" --limit 1`
+11. **Confirm.** The Action publishes within about 30 minutes. If `gh` is available, `gh run list --workflow "Publish daily post" --limit 1`
     shows the result; otherwise check that `https://pranav-saji.com/blog/<slug>` returns 200 after about 5 minutes.
 12. **Report** the title, URL, sources used and checker output.
 
 ## Edge cases
 
-- **The Action fails**: it says why in its log (a checker rule, the build, or a file outside `content/blog/`). Fix it on
-  the same branch and push again; the Action re-runs.
+- **The Action rejects the post**: the branch is renamed `claude/rejected-post-<date>` and the run log says why. That
+  day is skipped; the next run starts fresh.
 - **Today's post already exists** (a post dated today on `main`, or a `claude/daily-post-<today>` branch on origin):
   stop, do nothing.
 - **Breaking story involving a named person or company and an accusation**: stick to what the primary sources say,

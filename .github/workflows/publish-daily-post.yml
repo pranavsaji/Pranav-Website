@@ -1,11 +1,16 @@
-# Publishes a daily blog post that the scheduled Claude Code agent pushed to a claude/daily-post-* branch.
-# The branch may only add or change blog content; the post must pass tools/check_post.mjs and the site must build.
-# Then it is fast-forwarded onto main (Vercel deploys main) and the new URL is sent to IndexNow.
+# Publishes daily blog posts that the scheduled Claude Code agent pushed to claude/daily-post-* branches.
+#
+# Trust model: this workflow runs on a schedule, so GitHub always uses the copy on main. Nothing on the agent's branch
+# (its workflows, tools or code) ever runs or reaches main. The branch is read as data: only new
+# content/blog/<slug>.md files and content/blog/_manifest.json are copied onto main, checked with main's
+# tools/check_post.mjs, built with main's code, and committed by this workflow. A branch that changes anything else, or
+# fails a check, is renamed to claude/rejected-post-* so it is not retried.
 name: Publish daily post
 
 on:
-  push:
-    branches: ["claude/daily-post-*"]
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
 
 concurrency:
   group: publish-daily-post
@@ -17,56 +22,101 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
 
+      - name: Find waiting posts
+        id: find
+        run: |
+          branches=$(git ls-remote --heads origin 'claude/daily-post-*' | awk '{print $2}' | sed 's#refs/heads/##' | grep -E '^claude/daily-post-[A-Za-z0-9._-]+$' || true)
+          echo "branches=$(echo $branches)" >> "$GITHUB_OUTPUT"
+          echo "Waiting: ${branches:-none}"
+
       - uses: actions/setup-node@v4
+        if: steps.find.outputs.branches != ''
         with:
           node-version: 22
           cache: npm
 
-      - name: Rebase onto the latest main
+      - if: steps.find.outputs.branches != ''
+        run: npm ci
+
+      - name: Check, build and publish each branch
+        if: steps.find.outputs.branches != ''
+        env:
+          BRANCHES: ${{ steps.find.outputs.branches }}
         run: |
+          set -u
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git fetch origin main
-          git rebase origin/main
+          published=""
+          reject() {
+            echo "::error::$1: $2"
+            git reset -q --hard origin/main
+            git clean -fdq -- content/blog
+            git push -q origin "refs/remotes/origin/$1:refs/heads/${1/daily-post/rejected-post}" || true
+            git push -q origin --delete "$1" || true
+          }
+          for b in $BRANCHES; do
+            echo "::group::$b"
+            git fetch -q origin main "$b"
+            git reset -q --hard origin/main
+            git clean -fdq -- content/blog
+            base=$(git merge-base origin/main "origin/$b")
+            changed=$(git diff --name-only "$base" "origin/$b")
+            echo "$changed"
+            bad=$(echo "$changed" | grep -vE '^content/blog/[a-z0-9-]+\.md$|^content/blog/_manifest\.json$' || true)
+            if [ -n "$bad" ]; then reject "$b" "changes files outside content/blog: $bad"; echo "::endgroup::"; continue; fi
+            posts=$(git diff --name-only --diff-filter=A "$base" "origin/$b" | grep -E '^content/blog/[a-z0-9-]+\.md$' || true)
+            if [ -z "$posts" ]; then reject "$b" "no new post"; echo "::endgroup::"; continue; fi
+            exists=""; for p in $posts; do [ -e "$p" ] && exists="$exists $p"; done
+            if [ -n "$exists" ]; then reject "$b" "post already on main:$exists"; echo "::endgroup::"; continue; fi
 
-      - name: Only blog content may change
-        id: diff
+            # Copy only the post files' contents; the manifest is rebuilt from main's copy plus the new entries.
+            for p in $posts; do git show "origin/$b:$p" > "$p"; done
+            git show "origin/$b:content/blog/_manifest.json" > /tmp/branch-manifest.json || echo '{"posts":[]}' > /tmp/branch-manifest.json
+            node -e '
+              const fs = require("fs");
+              const slugs = process.argv.slice(1).map((p) => p.replace(/^content\/blog\//, "").replace(/\.md$/, ""));
+              const main = JSON.parse(fs.readFileSync("content/blog/_manifest.json", "utf8"));
+              let branch; try { branch = JSON.parse(fs.readFileSync("/tmp/branch-manifest.json", "utf8")); } catch { branch = { posts: [] }; }
+              for (const s of slugs) {
+                if (main.posts.some((p) => p.slug === s)) continue;
+                const e = (branch.posts || []).find((p) => p && p.slug === s) || { slug: s };
+                main.posts.push({ slug: s, title: String(e.title || ""), category: String(e.category || ""), date: String(e.date || ""),
+                  topics: Array.isArray(e.topics) ? e.topics.map(String).slice(0, 12) : [] });
+              }
+              fs.writeFileSync("content/blog/_manifest.json", JSON.stringify(main, null, 2) + "\n");
+            ' $posts
+
+            if ! node tools/check_post.mjs $posts; then reject "$b" "quality check failed"; echo "::endgroup::"; continue; fi
+            if ! npm run build; then reject "$b" "build failed"; echo "::endgroup::"; continue; fi
+
+            title=$(node -e 'const m=require("gray-matter");const no=()=>{throw new Error("js")};console.log(String(m(require("fs").readFileSync(process.argv[1],"utf8"),{engines:{js:no,javascript:no}}).data.title).replace(/[\r\n]+/g," ").slice(0,120))' $(echo $posts | awk '{print $1}'))
+            git add $posts content/blog/_manifest.json
+            git commit -q -m "blog: $title"
+            if git push -q origin HEAD:main; then
+              git push -q origin --delete "$b" || true
+              for p in $posts; do published="$published https://pranav-saji.com/blog/$(basename "$p" .md)"; done
+              echo "Published:$published"
+            else
+              echo "::warning::push to main failed for $b; will retry next run"
+            fi
+            echo "::endgroup::"
+          done
+          echo "PUBLISHED=$published" >> "$GITHUB_ENV"
+
+      - name: Ping IndexNow once the posts are live
+        if: env.PUBLISHED != ''
         run: |
-          changed=$(git diff --name-only origin/main...HEAD)
-          echo "Changed files:"; echo "$changed"
-          bad=$(echo "$changed" | grep -vE '^content/blog/[a-z0-9-]+\.md$|^content/blog/_manifest\.json$' || true)
-          if [ -n "$bad" ]; then echo "::error::Branch changes files outside content/blog: $bad"; exit 1; fi
-          posts=$(git diff --name-only --diff-filter=A origin/main...HEAD | grep -E '^content/blog/[a-z0-9-]+\.md$' || true)
-          if [ -z "$posts" ]; then echo "::error::No new post in this branch"; exit 1; fi
-          echo "posts=$(echo $posts | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
-
-      - run: npm ci
-
-      - name: Check post quality
-        run: node tools/check_post.mjs ${{ steps.diff.outputs.posts }}
-
-      - name: Build
-        run: npm run build
-
-      - name: Publish to main
-        run: |
-          git push origin HEAD:main
-          git push origin --delete "${GITHUB_REF_NAME}" || true
-
-      - name: Ping IndexNow once the post is live
-        run: |
-          urls=""
-          for f in ${{ steps.diff.outputs.posts }}; do
-            slug=$(basename "$f" .md); url="https://pranav-saji.com/blog/$slug"; urls="$urls $url"
+          for url in $PUBLISHED; do
             for i in $(seq 1 30); do
               code=$(curl -s -o /dev/null -w '%{http_code}' "$url"); [ "$code" = "200" ] && break; sleep 20
             done
             echo "$url -> $code"
           done
-          node tools/indexnow.mjs $urls https://pranav-saji.com/blog https://pranav-saji.com/sitemap.xml || echo "IndexNow ping failed (non-fatal)"
+          node tools/indexnow.mjs $PUBLISHED https://pranav-saji.com/blog https://pranav-saji.com/sitemap.xml || echo "IndexNow ping failed (non-fatal)"

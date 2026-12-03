@@ -13,6 +13,12 @@ import matter from "gray-matter";
 
 const BLOG_DIR = path.join(process.cwd(), "content/blog");
 const CATEGORIES = ["AI", "AI Cybersecurity"];
+// gray-matter evaluates "---js" front matter as code; posts come from an automated agent, so only YAML is allowed.
+const noJs = () => {
+  throw new Error("JavaScript front matter is not allowed");
+};
+const MATTER_OPTIONS = { engines: { js: noJs, javascript: noJs } };
+
 const REQUIRED = ["title", "slug", "date", "category", "excerpt", "tags", "readTime"];
 
 function words(md) {
@@ -27,9 +33,10 @@ function words(md) {
 function check(file, { strict }) {
   const problems = [];
   const raw = fs.readFileSync(file, "utf8");
+  if (raw.split("\n", 1)[0].trim() !== "---") return ["first line must be exactly --- (YAML front matter only)"];
   let fm, body;
   try {
-    ({ data: fm, content: body } = matter(raw));
+    ({ data: fm, content: body } = matter(raw, MATTER_OPTIONS));
   } catch (e) {
     return [`frontmatter does not parse: ${e.message}`];
   }
@@ -73,7 +80,7 @@ function check(file, { strict }) {
     const others = fs.readdirSync(BLOG_DIR).filter((f) => f.endsWith(".md") && f !== path.basename(file));
     const title = t.toLowerCase();
     for (const f of others) {
-      const o = matter(fs.readFileSync(path.join(BLOG_DIR, f), "utf8")).data;
+      const o = matter(fs.readFileSync(path.join(BLOG_DIR, f), "utf8"), MATTER_OPTIONS).data;
       if (String(o.title || "").toLowerCase() === title) problems.push(`same title as ${f}`);
     }
     const manifest = JSON.parse(fs.readFileSync(path.join(BLOG_DIR, "_manifest.json"), "utf8"));

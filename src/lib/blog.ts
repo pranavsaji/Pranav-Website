@@ -6,6 +6,12 @@ import remarkHtml from "remark-html";
 
 const BLOG_DIR = path.join(process.cwd(), "content/blog");
 
+// gray-matter evaluates "---js" front matter as code. Posts are written by an automated agent, so only YAML is allowed.
+const noJs = () => {
+  throw new Error("JavaScript front matter is not allowed in blog posts");
+};
+const MATTER_OPTIONS = { engines: { js: noJs, javascript: noJs } };
+
 export interface BlogPost {
   slug: string;
   title: string;
@@ -31,7 +37,7 @@ export function getPostSlugs(): string[] {
 export function getPostBySlug(slug: string): BlogPost {
   const fullPath = path.join(BLOG_DIR, `${slug}.md`);
   const fileContents = fs.readFileSync(fullPath, "utf8");
-  const { data, content } = matter(fileContents);
+  const { data, content } = matter(fileContents, MATTER_OPTIONS);
 
   return {
     slug,

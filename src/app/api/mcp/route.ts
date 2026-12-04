@@ -2,7 +2,7 @@
 // writing guide and existing posts, check a draft against the site's quality rules, and submit an article.
 //
 // Endpoint: https://pranav-saji.com/api/mcp  (Streamable HTTP, stateless)
-// Auth: MCP_TOKEN, sent as "Authorization: Bearer <token>" or, for clients that only take a URL, "?key=<token>".
+// Auth: "Authorization: Bearer <MCP_TOKEN>", or "?key=<MCP_URL_TOKEN>" for clients that only take a URL.
 // Submitting never writes to main: the post goes to a claude/daily-post-<slug> branch and the publish Action
 // (.github/workflows/publish-daily-post.yml) re-checks, builds and publishes it.
 
@@ -22,16 +22,20 @@ export const maxDuration = 60;
 const SITE = "https://pranav-saji.com";
 const MAX_POST_BYTES = 120_000;
 
-function authorized(req: Request) {
-  const expected = process.env.MCP_TOKEN;
-  if (!expected) return false;
-  const header = req.headers.get("authorization") ?? "";
-  const given = header.toLowerCase().startsWith("bearer ")
-    ? header.slice(7).trim()
-    : (new URL(req.url).searchParams.get("key") ?? "");
+function sameSecret(given: string, expected: string | undefined) {
+  if (!expected || !given) return false;
   const a = createHash("sha256").update(given).digest();
   const b = createHash("sha256").update(expected).digest();
-  return given.length > 0 && timingSafeEqual(a, b);
+  return timingSafeEqual(a, b);
+}
+
+// MCP_TOKEN is accepted only in the Authorization header. Clients that can only be given a URL (Claude.ai and Claude
+// Desktop custom connectors) use a separate MCP_URL_TOKEN in ?key=, because a URL can land in logs and history; it can
+// be rotated on its own without breaking header-based clients, and URL access is off unless it is set.
+function authorized(req: Request) {
+  const header = req.headers.get("authorization") ?? "";
+  if (header.toLowerCase().startsWith("bearer ")) return sameSecret(header.slice(7).trim(), process.env.MCP_TOKEN);
+  return sameSecret(new URL(req.url).searchParams.get("key") ?? "", process.env.MCP_URL_TOKEN);
 }
 
 function today() {

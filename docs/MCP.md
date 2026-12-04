@@ -18,8 +18,11 @@ Prompt `write_article(topic)` walks a client through research, drafting, checkin
 
 ## Server secrets (Vercel project settings, Production)
 
-- `MCP_TOKEN`: the access token clients send. A copy is in `~/.config/pranav-saji-mcp/token` on Pranav's Mac.
-  Without it set, the endpoint refuses every request.
+- `MCP_TOKEN`: accepted only as `Authorization: Bearer <token>`. Copy in `~/.config/pranav-saji-mcp/token`.
+- `MCP_URL_TOKEN` (optional): a separate token for clients that only take a URL (`?key=`). A URL can end up in
+  logs and browser history, so it is kept separate and can be rotated alone. Copy in `~/.config/pranav-saji-mcp/url-token`.
+  Leave it unset to turn URL access off.
+- With neither set, the endpoint refuses every request.
 - `BLOG_GITHUB_TOKEN`: fine-grained GitHub token, repository `pranavsaji/Pranav-Website` only, permissions
   Contents: Read and write, Actions: Read and write. Needed only by `submit_post` and `post_status`.
 
@@ -27,11 +30,10 @@ Rotate either by replacing the value in Vercel and redeploying.
 
 ## Connecting a client
 
-Token from `~/.config/pranav-saji-mcp/token`.
 
 - **Claude Code:** `claude mcp add --transport http pranav-blog https://pranav-saji.com/api/mcp --header "Authorization: Bearer $(cat ~/.config/pranav-saji-mcp/token)"`
 - **Claude Desktop / claude.ai (custom connector):** Settings → Connectors → Add custom connector, URL
-  `https://pranav-saji.com/api/mcp?key=<token>` (these only take a URL, so the token rides in the query string).
+  `https://pranav-saji.com/api/mcp?key=<MCP_URL_TOKEN>` (these only take a URL).
 - **Any other MCP client or app:** Streamable HTTP to the endpoint with header `Authorization: Bearer <token>`.
 
 ## Safety

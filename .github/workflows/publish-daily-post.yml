@@ -88,7 +88,8 @@ jobs:
                 if (main.posts.some((p) => p.slug === s)) continue;
                 const e = (branch.posts || []).find((p) => p && p.slug === s) || { slug: s };
                 main.posts.push({ slug: s, title: String(e.title || ""), category: String(e.category || ""), date: String(e.date || ""),
-                  topics: Array.isArray(e.topics) ? e.topics.map(String).slice(0, 12) : [] });
+                  topics: Array.isArray(e.topics) ? e.topics.map(String).slice(0, 12) : [],
+                  source: ["daily", "mcp"].includes(e.source) ? e.source : "daily" });
               }
               fs.writeFileSync("content/blog/_manifest.json", JSON.stringify(main, null, 2) + "\n");
             ' $posts

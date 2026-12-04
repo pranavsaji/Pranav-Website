@@ -50,6 +50,8 @@ npm run lint     # ESLint
 - Front matter must be YAML: `---js` is disabled in `src/lib/blog.ts` and the checker (gray-matter would execute it)
 - `node tools/check_post.mjs <post.md>` is the quality gate (sources, internal link, no em dashes, length, manifest); `--all` checks house style on every post
 - To change what posts cover, edit `workflows/daily_blog_post.md`, not the schedule
+- MCP server at `/api/mcp` (`src/app/api/mcp/route.ts`, docs in `docs/MCP.md`): tools to read the guide/posts, `check_post`, `submit_post` (pushes a `claude/daily-post-<slug>` branch via `src/lib/github.ts`). Needs Vercel env `MCP_TOKEN` + `BLOG_GITHUB_TOKEN`
+- Quality rules live in `src/lib/post-rules.mjs`, shared by the CLI checker, the publisher and the MCP server; manifest entries carry `source: daily|mcp`
 
 ## Git / Deploy
 - Remote: `git@github.com:pranavsaji/Pranav-Website.git` (branch: `main`)

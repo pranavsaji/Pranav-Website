@@ -3,14 +3,11 @@ import path from "path";
 import matter from "gray-matter";
 import { remark } from "remark";
 import remarkHtml from "remark-html";
+// Only YAML front matter: gray-matter would execute "---js" (see post-rules.mjs).
+import { MATTER_OPTIONS } from "./post-rules.mjs";
 
 const BLOG_DIR = path.join(process.cwd(), "content/blog");
 
-// gray-matter evaluates "---js" front matter as code. Posts are written by an automated agent, so only YAML is allowed.
-const noJs = () => {
-  throw new Error("JavaScript front matter is not allowed in blog posts");
-};
-const MATTER_OPTIONS = { engines: { js: noJs, javascript: noJs } };
 
 export interface BlogPost {
   slug: string;

@@ -57,7 +57,8 @@ publishing a thin or wrong post. Google treats mass-produced, unoriginal AI page
    - **No em dashes or en dashes anywhere** (house style). Use commas, colons, parentheses or full stops.
    - Plain, direct, first person where natural. Avoid stock AI phrasing (delve, tapestry, game-changer, landscape).
    - If a fact is uncertain or reported by only one outlet, say so.
-7. **Manifest.** Append `{ "slug", "title", "category", "date", "topics": [...] }` to `content/blog/_manifest.json`.
+7. **Manifest.** Append `{ "slug", "title", "category", "date", "topics": [...], "source": "daily" }` to
+   `content/blog/_manifest.json`. (Posts submitted through the site's MCP server carry `"source": "mcp"`.)
 8. **Check.** `node tools/check_post.mjs content/blog/<slug>.md` must print `ok`. Fix and re-run until it does. Then
    `npm run build` must succeed. If either cannot be made to pass, stop without committing and report why.
 9. **Self-review.** Re-read the post once as a skeptical editor: is every number and date in the sources you opened?
@@ -74,8 +75,9 @@ publishing a thin or wrong post. Google treats mass-produced, unoriginal AI page
 
 - **The Action rejects the post**: the branch is renamed `claude/rejected-post-<date>` and the run log says why. That
   day is skipped; the next run starts fresh.
-- **Today's post already exists** (a post dated today on `main`, or a `claude/daily-post-<today>` branch on origin):
-  stop, do nothing.
+- **Today's daily post already exists** (a manifest entry dated today with `"source": "daily"` on `main`, or a
+  `claude/daily-post-<today>` branch on origin): stop, do nothing. Posts with `"source": "mcp"` do not count; they were
+  written by Pranav through another app, so write today's post anyway, on a different topic.
 - **Breaking story involving a named person or company and an accusation**: stick to what the primary sources say,
   attribute it, and avoid speculation about intent or guilt.
 - **Never** edit other posts, site code or config from this workflow. Never commit secrets or `.env` files.

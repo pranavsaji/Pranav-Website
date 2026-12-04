@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { getVideos, videoDay as day, videoSchema, type Video } from "@/lib/videos";
 import { channel } from "@/lib/data";
+import { jsonLd } from "@/lib/jsonld";
 
 // Vercel refreshes this page from the channel feed every 6 hours (must be a literal for Next).
 export const revalidate = 21600;
@@ -51,8 +52,8 @@ export default async function Videos() {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(list).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumb) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(list) }} />
 
       <div className="page-header">
         <div className="container">

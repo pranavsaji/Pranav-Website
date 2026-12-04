@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getAllPosts, formatDate } from "@/lib/blog";
+import { jsonLd } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
   title: "Pranav Saji - AI Security Expert | LLM & Agentic AI Security",
@@ -116,7 +117,7 @@ export default function AISecurityPage() {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(collectionSchema) }} />
 
       <div className="min-h-screen pt-28 pb-20 px-6">
         <div className="max-w-4xl mx-auto">

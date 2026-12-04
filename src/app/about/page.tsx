@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { education, certifications, stats } from "@/lib/data";
+import { jsonLd } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
   title: "About Pranav Saji",
@@ -76,8 +77,8 @@ const aboutFaqSchema = {
 export default function About() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutFaqSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumb) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(aboutFaqSchema) }} />
 
       {/* Page header */}
       <div className="page-header">

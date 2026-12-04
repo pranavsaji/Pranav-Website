@@ -4,6 +4,7 @@ import Link from "next/link";
 import { stats, experiences, skillCategories, projects, symosisProjects, channel } from "@/lib/data";
 import ProjectCard from "@/components/ProjectCard";
 import DomainTiles from "@/components/DomainTiles";
+import { jsonLd } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
   title: "Pranav Saji - AI Leader, Tech Entrepreneur & Full-Stack Engineer | San Francisco",
@@ -78,7 +79,7 @@ export default function Home() {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqSchema) }} />
       {/* ── Hero ─────────────────────────────────────── */}
       <section className="relative min-h-screen flex items-center overflow-hidden">
         {/* Background glows */}

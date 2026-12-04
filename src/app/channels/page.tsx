@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { channel, writingChannels, siteConfig } from "@/lib/data";
 import { getVideos, videoDay, videoSchema } from "@/lib/videos";
+import { jsonLd } from "@/lib/jsonld";
 
 // Latest videos come from the channel feed; refresh every 6 hours like /videos (must be a literal for Next).
 export const revalidate = 21600;
@@ -111,7 +112,7 @@ export default async function Channels() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(schema) }}
       />
 
       <div className="page-header">

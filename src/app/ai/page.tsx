@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { getAllPosts, formatDate } from "@/lib/blog";
 import { stats } from "@/lib/data";
+import { jsonLd } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
   title: "Pranav Saji - AI Leader & Expert | Generative AI, LLMs, AI Security",
@@ -117,7 +118,7 @@ export default function AIPage() {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(aiSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(aiSchema) }} />
 
       <div className="min-h-screen pt-28 pb-20 px-6">
         <div className="max-w-4xl mx-auto">

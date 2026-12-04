@@ -12,6 +12,9 @@ export const MATTER_OPTIONS = { engines: { js: noJs, javascript: noJs } };
 export const CATEGORIES = ["AI", "AI Cybersecurity"];
 const REQUIRED = ["title", "slug", "date", "category", "excerpt", "tags", "readTime"];
 const SLUG_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+// Front matter a new post may set. "canonical" (point search engines elsewhere) and "featured: true" are for Pranav
+// to set by hand, not for agents or apps.
+const ALLOWED_KEYS = new Set(["title", "slug", "date", "category", "excerpt", "tags", "readTime", "featured", "updated"]);
 
 /** Parse a post. Throws on JavaScript front matter or a first line other than "---". */
 export function parsePost(raw) {
@@ -63,9 +66,17 @@ export function checkPost(raw, { slug, strict = true, otherTitles = [], manifest
   if (dashLines.length) problems.push(`em/en dash on line(s) ${dashLines.slice(0, 8).join(", ")}; rewrite with commas, colons or periods`);
   if (/^\s*(---|\*\*\*|___)\s*$/m.test(body)) problems.push("horizontal rule in body (house style: none)");
   if (/^#\s/m.test(body)) problems.push("H1 in body: the title is the H1, use ## and ###");
+  // Rendering sanitizes HTML (src/lib/blog.ts); this only tells the writer early.
   if (/<script|<iframe|javascript:/i.test(body)) problems.push("raw <script>, <iframe> or javascript: links are not allowed");
 
   if (strict) {
+    const extra = Object.keys(fm).filter((k) => !ALLOWED_KEYS.has(k));
+    if (extra.length) problems.push(`front matter keys not allowed in a new post: ${extra.join(", ")}`);
+    if (fm.featured !== undefined && fm.featured !== false) problems.push("featured must be false; Pranav features posts by hand");
+    for (const k of ["title", "excerpt", "category", "readTime"])
+      if (/[<>]/.test(String(fm[k] ?? ""))) problems.push(`"${k}" must not contain < or >`);
+    if (Array.isArray(fm.tags) && fm.tags.some((t) => typeof t !== "string" || /[<>]/.test(t) || t.length > 60))
+      problems.push("tags must be plain strings under 60 characters without < or >");
     const n = countWords(body);
     if (n < 900) problems.push(`body is ${n} words; a post needs at least 900`);
     if (n > 2600) problems.push(`body is ${n} words; keep it under 2600`);

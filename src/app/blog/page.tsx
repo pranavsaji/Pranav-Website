@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getAllPosts, formatDate } from "@/lib/blog";
+import { jsonLd } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
   title: "Blog - AI, Cybersecurity & Engineering Insights | Pranav Saji",
@@ -81,11 +82,11 @@ export default function BlogPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogListingSchema) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(blogListingSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogBreadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(blogBreadcrumbSchema) }}
       />
 
       <div className="min-h-screen pt-28 pb-20 px-6">

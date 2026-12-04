@@ -4,6 +4,7 @@ import { Geist } from "next/font/google";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import "./globals.css";
+import { jsonLd } from "@/lib/jsonld";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist-sans" });
 
@@ -297,7 +298,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteSchema) }}
+          dangerouslySetInnerHTML={{ __html: jsonLd(siteSchema) }}
         />
         <meta name="msvalidate.01" content="71F5BA4BF6EC8DC5AD859C5749CC68F2" />
         <meta name="theme-color" content="#040d1e" />

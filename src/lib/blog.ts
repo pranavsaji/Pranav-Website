@@ -54,7 +54,7 @@ export function getPostBySlug(slug: string): BlogPost {
 export async function getPostWithHtml(slug: string): Promise<BlogPost> {
   const post = getPostBySlug(slug);
   const processed = await remark()
-    .use(remarkHtml, { sanitize: false })
+    .use(remarkHtml, { sanitize: true }) // posts come from agents and apps: strip scripts, event handlers, javascript: links
     .process(post.content ?? "");
   return { ...post, content: processed.toString() };
 }

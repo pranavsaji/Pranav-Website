@@ -4,6 +4,7 @@ import { projects, projectCategories, symosisProjects } from "@/lib/data";
 import ProjectsExplorer from "@/components/ProjectsExplorer";
 import SymosisSuite from "@/components/SymosisSuite";
 import DomainTiles from "@/components/DomainTiles";
+import { jsonLd } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
   title: "AI Projects - Security Platforms, Healthcare, Finance & Agentic AI",
@@ -106,11 +107,11 @@ export default function ProjectsPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(collectionSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbSchema) }}
       />
 
       <div className="min-h-screen pt-28 pb-20 px-6">

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { projects, projectCategories } from "@/lib/data";
 import { ACCENT, DOMAIN_ICON, Accent } from "@/lib/projectStyles";
 import ProjectCard from "@/components/ProjectCard";
+import { jsonLd } from "@/lib/jsonld";
 
 interface Props {
   params: Promise<{ domain: string }>;
@@ -105,8 +106,8 @@ export default async function DomainPage({ params }: Props) {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(collectionSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbSchema) }} />
 
       <div className="min-h-screen pt-28 pb-20 px-6">
         <div className="max-w-6xl mx-auto">

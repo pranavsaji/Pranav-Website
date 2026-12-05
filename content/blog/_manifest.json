@@ -318,6 +318,22 @@
         "LLM",
         "AI integration"
       ]
+    },
+    {
+      "slug": "agentic-offensive-frameworks-patch-window-2026",
+      "title": "13 Minutes to Three Servers: AI Attack Frameworks Just Broke Your Patch Window",
+      "category": "AI Cybersecurity",
+      "date": "2026-12-05",
+      "topics": [
+        "agentic offensive frameworks",
+        "CISA",
+        "CyberStrikeAI",
+        "React2Keys",
+        "payment processor breach",
+        "vulnerability management",
+        "secrets management"
+      ],
+      "source": "daily"
     }
   ]
 }

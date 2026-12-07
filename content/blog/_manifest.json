@@ -334,6 +334,22 @@
         "secrets management"
       ],
       "source": "daily"
+    },
+    {
+      "slug": "openai-poincare-claim-verification-bottleneck-2026",
+      "title": "OpenAI Says Its AI Disproved the 4D Poincaré Conjecture. The Real Story Is Who Checks It",
+      "category": "AI",
+      "date": "2026-12-07",
+      "topics": [
+        "OpenAI",
+        "smooth 4D Poincaré conjecture",
+        "Lean",
+        "formal verification",
+        "AI math",
+        "AI output review",
+        "verification bottleneck"
+      ],
+      "source": "daily"
     }
   ]
 }

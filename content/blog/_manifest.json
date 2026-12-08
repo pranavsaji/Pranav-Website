@@ -350,6 +350,22 @@
         "verification bottleneck"
       ],
       "source": "daily"
+    },
+    {
+      "slug": "microsoft-hyenas-ai-vulnerability-discovery-ci-pipeline",
+      "title": "Microsoft's AI Agents Found 225 Windows CVEs. The Number That Matters Is 22.9%",
+      "category": "AI Cybersecurity",
+      "date": "2026-12-08",
+      "topics": [
+        "Microsoft Hyenas",
+        "AI vulnerability discovery",
+        "Windows CVEs",
+        "Linux kernel",
+        "CI/CD security",
+        "patch management",
+        "AI scanner precision"
+      ],
+      "source": "daily"
     }
   ]
 }

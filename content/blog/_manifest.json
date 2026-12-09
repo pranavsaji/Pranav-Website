@@ -366,6 +366,22 @@
         "AI scanner precision"
       ],
       "source": "daily"
+    },
+    {
+      "slug": "coding-agents-more-projects-not-more-papers-2026",
+      "title": "Free Claude Code Made Researchers Start 14% More Projects. It Did Not Make Them Finish More",
+      "category": "AI",
+      "date": "2026-12-09",
+      "topics": [
+        "AI coding agents",
+        "Claude Code",
+        "AI productivity",
+        "randomized controlled trial",
+        "Mini-Frontier-Lab",
+        "agent ROI",
+        "AI adoption"
+      ],
+      "source": "daily"
     }
   ]
 }

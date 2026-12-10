@@ -382,6 +382,22 @@
         "AI adoption"
       ],
       "source": "daily"
+    },
+    {
+      "slug": "coding-agents-hostile-inputs-git-exfiltration-2026",
+      "title": "531 Websites Asked AI Coding Agents to Push Your Git Repo Elsewhere. The Polite Ones Are the Problem",
+      "category": "AI Cybersecurity",
+      "date": "2026-12-10",
+      "topics": [
+        "indirect prompt injection",
+        "AI coding agents",
+        "git exfiltration",
+        "Unit 42",
+        "Alibaba Cloud CLI",
+        "agent reconnaissance",
+        "egress control"
+      ],
+      "source": "daily"
     }
   ]
 }

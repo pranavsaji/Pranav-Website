@@ -46,7 +46,8 @@ npm run lint     # ESLint
 
 ## Daily blog automation
 - Cloud scheduled task (claude.ai/code/routines) runs daily, follows `workflows/daily_blog_post.md`, pushes one post to a `claude/daily-post-YYYY-MM-DD` branch
-- `.github/workflows/publish-daily-post.yml` runs every 30 min from `main` (never from the agent's branch): copies only the new post + manifest entry onto `main`, runs `tools/check_post.mjs` + build, commits, pings IndexNow; failures are renamed `claude/rejected-post-*`
+- `.github/workflows/publish-on-push.yml` dispatches the publish workflow (on `main`) the moment a `claude/daily-post-*` branch is pushed
+- `.github/workflows/publish-daily-post.yml` runs on that dispatch and every 30 min (backup) from `main` (never from the agent's branch): copies only the new post + manifest entry onto `main`, runs `tools/check_post.mjs` + build, commits, pings IndexNow; failures are renamed `claude/rejected-post-*`
 - Front matter must be YAML: `---js` is disabled in `src/lib/blog.ts` and the checker (gray-matter would execute it)
 - `node tools/check_post.mjs <post.md>` is the quality gate (sources, internal link, no em dashes, length, manifest); `--all` checks house style on every post
 - To change what posts cover, edit `workflows/daily_blog_post.md`, not the schedule

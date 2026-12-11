@@ -1,0 +1,25 @@
+# Starts the publish workflow as soon as the daily agent (or the MCP server) pushes a claude/daily-post-* branch,
+# instead of waiting for the */30 schedule, which GitHub often runs only every few hours.
+#
+# This runs from the pushed branch, so it does nothing but dispatch publish-daily-post.yml on main: all checking,
+# building and publishing still happens in main's copy, which reads the branch only as data. Its token can only start
+# workflow runs (actions: write); it cannot write code or contents.
+name: Publish on push
+
+on:
+  push:
+    branches: ["claude/daily-post-*"]
+
+permissions:
+  actions: write
+
+jobs:
+  dispatch:
+    if: github.event.deleted != true
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Start the publish workflow on main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publish-daily-post.yml --repo "$GITHUB_REPOSITORY" --ref main

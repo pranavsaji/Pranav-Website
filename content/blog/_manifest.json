@@ -398,6 +398,22 @@
         "egress control"
       ],
       "source": "daily"
+    },
+    {
+      "slug": "google-gemini-agent-minis-claude-openai-agent-identity-2026",
+      "title": "Google's Gemini Agent Now Runs Claude and OpenAI. The Bigger Change Is Agents With Email Addresses",
+      "category": "AI",
+      "date": "2026-12-11",
+      "topics": [
+        "Gemini agent",
+        "Google Workspace",
+        "team minis",
+        "multi-model AI",
+        "agent identity",
+        "non-human identity",
+        "AI governance"
+      ],
+      "source": "daily"
     }
   ]
 }

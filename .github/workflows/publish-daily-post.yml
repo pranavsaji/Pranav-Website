@@ -111,6 +111,19 @@ jobs:
           done
           echo "PUBLISHED=$published" >> "$GITHUB_ENV"
 
+      # Deploys main as just pushed above. Pushes made with GITHUB_TOKEN do not trigger deploy.yml, so it happens here.
+      - name: Deploy to Vercel production
+        if: env.PUBLISHED != ''
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          if [ -z "$VERCEL_TOKEN" ]; then echo "::warning::VERCEL_TOKEN secret is not set; skipping deploy"; exit 0; fi
+          git fetch -q origin main && git reset -q --hard origin/main
+          git clean -fdxq -e node_modules
+          npx --yes vercel@65.11.0 deploy --prod --yes --token "$VERCEL_TOKEN"
+
       - name: Ping IndexNow once the posts are live
         if: env.PUBLISHED != ''
         run: |

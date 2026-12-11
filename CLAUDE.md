@@ -55,7 +55,7 @@ npm run lint     # ESLint
 
 ## Git / Deploy
 - Remote: `git@github.com:pranavsaji/Pranav-Website.git` (branch: `main`)
-- Deploy: Vercel (connected to GitHub, auto-deploys on push to `main`)
+- Deploy: Vercel team `talk-to-my-hand` (pranavs.mec account), project `pranav-website`, since 2026-12-11. Not Git-connected in Vercel: `.github/workflows/deploy.yml` deploys every push to `main`, and `publish-daily-post.yml` deploys after it publishes (both need repo secrets VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID). Manual: `vercel deploy --prod` from a checkout linked to that project.
 - Domain: pranav-saji.com
 
 ## Press Outreach Structure

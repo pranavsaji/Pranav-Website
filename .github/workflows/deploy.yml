@@ -1,0 +1,33 @@
+# Deploys main to Vercel (team talk-to-my-hand, project pranav-website) on every push.
+#
+# The project is not Git-connected in Vercel: the GitHub account is the login of a different Vercel account, and a
+# GitHub login can only belong to one. Pushes by the publish workflow use GITHUB_TOKEN and do not trigger this
+# workflow, so publish-daily-post.yml deploys itself after it pushes.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy to Vercel production
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          if [ -z "$VERCEL_TOKEN" ]; then echo "::warning::VERCEL_TOKEN secret is not set; skipping deploy"; exit 0; fi
+          npx --yes vercel@65.11.0 deploy --prod --yes --token "$VERCEL_TOKEN"

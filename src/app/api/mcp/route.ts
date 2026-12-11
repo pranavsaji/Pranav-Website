@@ -273,4 +273,13 @@ async function handle(req: Request) {
   return transport.handleRequest(req);
 }
 
-export { handle as GET, handle as POST, handle as DELETE };
+// Stateless server: POST only. A GET would open a server-to-client SSE stream that the SDK never closes, so each
+// connected client held a function open until maxDuration and then reconnected, burning function time around the clock
+// (this exhausted the Hobby plan's function-duration allowance and paused the site in Dec 2026). The MCP spec lets a
+// server answer GET with 405 to say it offers no stream; clients then use POST alone. DELETE ends sessions, and there
+// are none.
+function methodNotAllowed() {
+  return new Response(null, { status: 405, headers: { Allow: "POST" } });
+}
+
+export { handle as POST, methodNotAllowed as GET, methodNotAllowed as DELETE };

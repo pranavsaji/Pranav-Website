@@ -8,6 +8,9 @@ interface Props {
   params: Promise<{ slug: string }>;
 }
 
+// Every valid page is built at deploy time; unknown paths 404 statically instead of running a function.
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return getPostSlugs().map((slug) => ({ slug }));
 }

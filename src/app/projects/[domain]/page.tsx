@@ -12,6 +12,9 @@ interface Props {
 
 const BASE = "https://pranav-saji.com";
 
+// Every valid page is built at deploy time; unknown paths 404 statically instead of running a function.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return projectCategories.map((c) => ({ domain: c.slug }));
 }

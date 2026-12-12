@@ -414,6 +414,22 @@
         "AI governance"
       ],
       "source": "daily"
+    },
+    {
+      "slug": "f5-ai-guardrails-ssrf-kev-ai-security-stack-attack-surface",
+      "title": "F5 AI Guardrails Is Now in CISA's KEV Catalog. Your AI Security Stack Is Attack Surface Too",
+      "category": "AI Cybersecurity",
+      "date": "2026-12-12",
+      "topics": [
+        "F5 AI Guardrails",
+        "CVE-2026-144435",
+        "SSRF",
+        "CISA KEV",
+        "AI security tools",
+        "guardrails",
+        "AI red teaming"
+      ],
+      "source": "daily"
     }
   ]
 }

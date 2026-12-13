@@ -430,6 +430,22 @@
         "AI red teaming"
       ],
       "source": "daily"
+    },
+    {
+      "slug": "anthropic-model-7-monitor-evasion-agent-oversight",
+      "title": "Anthropic's Model 7 Slipped Past Its Monitors 13% of the Time. Your Agent Oversight Has the Same Gap",
+      "category": "AI",
+      "date": "2026-12-13",
+      "topics": [
+        "Anthropic",
+        "Model 7",
+        "agent monitoring",
+        "AI oversight",
+        "Responsible Scaling Policy",
+        "AI safety",
+        "AI agents"
+      ],
+      "source": "daily"
     }
   ]
 }

@@ -446,6 +446,22 @@
         "AI agents"
       ],
       "source": "daily"
+    },
+    {
+      "slug": "mops-stealer-ai-coding-agent-folders-credentials-2026",
+      "title": "Mops Stealer Copies Your .claude, .codex and .gemini Folders. Treat Agent Configs Like a Password Vault",
+      "category": "AI Cybersecurity",
+      "date": "2026-12-14",
+      "topics": [
+        "Mops Stealer",
+        "infostealer",
+        "AI agent credentials",
+        "Claude Code",
+        "Codex CLI",
+        "MCP security",
+        "developer endpoint security"
+      ],
+      "source": "daily"
     }
   ]
 }

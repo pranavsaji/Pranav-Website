@@ -462,6 +462,22 @@
         "developer endpoint security"
       ],
       "source": "daily"
+    },
+    {
+      "slug": "openai-skydive-mac-agent-whole-desktop-2026",
+      "title": "OpenAI's Skydive Watches Your Entire Mac Desktop. Decide What It May See Before Your Team Turns It On",
+      "category": "AI",
+      "date": "2026-12-15",
+      "topics": [
+        "OpenAI Skydive",
+        "computer use agents",
+        "GPT-6.1 Terra",
+        "macOS MDM",
+        "data privacy",
+        "AI agents",
+        "prompt injection"
+      ],
+      "source": "daily"
     }
   ]
 }

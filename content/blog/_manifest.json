@@ -478,6 +478,21 @@
         "prompt injection"
       ],
       "source": "daily"
+    },
+    {
+      "slug": "zotero-mcp-server-hijack-pin-mcp-servers-2026",
+      "title": "The Zotero MCP Server Hijack Passed Provenance Checks. Pin Every MCP Server Like a Dependency",
+      "category": "AI Cybersecurity",
+      "date": "2026-12-16",
+      "topics": [
+        "zotero-mcp-server",
+        "MCP security",
+        "software supply chain",
+        "PyPI trusted publishing",
+        "provenance attestation",
+        "AI agent security"
+      ],
+      "source": "daily"
     }
   ]
 }

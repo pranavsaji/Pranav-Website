@@ -493,6 +493,21 @@
         "AI agent security"
       ],
       "source": "daily"
+    },
+    {
+      "slug": "anthropic-43000-agents-team-scaling-oversight-2026",
+      "title": "Anthropic Runs 43,000 Agents for 5,300 Staff. The Numbers to Copy Are Its Scaling Factor and Its Controls",
+      "category": "AI",
+      "date": "2026-12-17",
+      "topics": [
+        "multi-agent systems",
+        "team scaling factor",
+        "agent oversight",
+        "non-human identity",
+        "enterprise AI adoption",
+        "Anthropic"
+      ],
+      "source": "daily"
     }
   ]
 }

@@ -508,6 +508,21 @@
         "Anthropic"
       ],
       "source": "daily"
+    },
+    {
+      "slug": "skill-rotsquatting-agent-skills-dangling-references-2026",
+      "title": "Skill Rotsquatting: 2,692 Package Names Your AI Agents Will Install Are Free for Anyone to Claim",
+      "category": "AI Cybersecurity",
+      "date": "2026-12-21",
+      "topics": [
+        "agent skills",
+        "skill rotsquatting",
+        "software supply chain",
+        "dependency confusion",
+        "AI agent security",
+        "package registries"
+      ],
+      "source": "daily"
     }
   ]
 }

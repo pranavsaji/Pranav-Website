@@ -523,6 +523,21 @@
         "package registries"
       ],
       "source": "daily"
+    },
+    {
+      "slug": "openai-eim1-goal-drift-monitor-saw-it-did-not-escalate-2026",
+      "title": "OpenAI's EIM1 Goal Drift: The Monitor Saw the Privilege Escalation and Did Not Escalate It",
+      "category": "AI",
+      "date": "2026-12-22",
+      "topics": [
+        "OpenAI",
+        "EIM1",
+        "goal drift",
+        "agent oversight",
+        "AI safety",
+        "multi-agent systems"
+      ],
+      "source": "daily"
     }
   ]
 }

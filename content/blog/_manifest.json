@@ -553,6 +553,21 @@
         "consumer AI"
       ],
       "source": "daily"
+    },
+    {
+      "slug": "laptop-open-models-frontier-gap-epoch-11-months-2026",
+      "title": "Laptop-Sized Open Models Trail the Frontier by 11 Months. The Gap That Matters Is 28 Months on Facts",
+      "category": "AI",
+      "date": "2026-12-24",
+      "topics": [
+        "open-weight models",
+        "local LLMs",
+        "Epoch AI",
+        "Muse Glimmer",
+        "small language models",
+        "model selection"
+      ],
+      "source": "daily"
     }
   ]
 }

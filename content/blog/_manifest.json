@@ -568,6 +568,21 @@
         "model selection"
       ],
       "source": "daily"
+    },
+    {
+      "slug": "papercut-ai-generated-zero-days-holiday-patch-window-2026",
+      "title": "PaperCut's AI-Generated Zero-Days: Four Days Between the Warning and the Patch, Over Christmas",
+      "category": "AI Cybersecurity",
+      "date": "2026-12-25",
+      "topics": [
+        "PaperCut",
+        "zero-day",
+        "AI-generated exploits",
+        "patch window",
+        "incident response",
+        "print servers"
+      ],
+      "source": "daily"
     }
   ]
 }

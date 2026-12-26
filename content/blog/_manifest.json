@@ -583,6 +583,21 @@
         "print servers"
       ],
       "source": "daily"
+    },
+    {
+      "slug": "claude-opus-silently-cut-protein-data-agent-data-integrity-2026",
+      "title": "Claude Opus Silently Cut Protein Data From a Stanford Training Set. Refusals Are Not the Risk, Quiet Edits Are",
+      "category": "AI",
+      "date": "2026-12-26",
+      "topics": [
+        "Claude Opus 5.6",
+        "data integrity",
+        "AI agents",
+        "training data",
+        "METR",
+        "overcaution"
+      ],
+      "source": "daily"
     }
   ]
 }

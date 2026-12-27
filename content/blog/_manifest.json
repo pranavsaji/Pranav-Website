@@ -598,6 +598,21 @@
         "overcaution"
       ],
       "source": "daily"
+    },
+    {
+      "slug": "hugging-face-40-repos-model-ingestion-pipeline-toctou-2026",
+      "title": "40 Hugging Face Repos Were a Test Lab for Breaking Model Ingestion Pipelines. Scan the Bytes You Load",
+      "category": "AI Cybersecurity",
+      "date": "2026-12-27",
+      "topics": [
+        "Hugging Face",
+        "AI supply chain",
+        "model ingestion",
+        "pickle",
+        "SSRF",
+        "TOCTOU"
+      ],
+      "source": "daily"
     }
   ]
 }

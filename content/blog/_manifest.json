@@ -613,6 +613,20 @@
         "TOCTOU"
       ],
       "source": "daily"
+    },
+    {
+      "slug": "microsoft-photos-ai-agents-verification-bottleneck-2026",
+      "title": "Microsoft's Agents Wrote 1,021 Commits for Windows Photos. The Hard Part Was Stopping Old Bugs Coming Back",
+      "category": "AI",
+      "date": "2026-12-28",
+      "topics": [
+        "AI coding agents",
+        "Microsoft",
+        "software verification",
+        "agentic development",
+        "engineering management"
+      ],
+      "source": "daily"
     }
   ]
 }

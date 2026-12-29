@@ -627,6 +627,20 @@
         "engineering management"
       ],
       "source": "daily"
+    },
+    {
+      "slug": "litellm-gateway-master-key-theft-ai-provider-keys-2026",
+      "title": "Attackers Are Emptying LiteLLM Gateways of AI Provider Keys. Your Master Key Is the Real Perimeter",
+      "category": "AI Cybersecurity",
+      "date": "2026-12-29",
+      "topics": [
+        "LiteLLM",
+        "AI gateway security",
+        "API key theft",
+        "LLMjacking",
+        "secrets management"
+      ],
+      "source": "daily"
     }
   ]
 }

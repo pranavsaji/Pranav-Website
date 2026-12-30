@@ -641,6 +641,20 @@
         "secrets management"
       ],
       "source": "daily"
+    },
+    {
+      "slug": "claude-desktop-umber-finch-device-check-ai-desktop-apps-2026",
+      "title": "Claude Desktop's Hidden Umber Finch Check: Your AI Desktop App Can Run Code You Never Reviewed",
+      "category": "AI",
+      "date": "2026-12-30",
+      "topics": [
+        "Claude Desktop",
+        "device fingerprinting",
+        "AI desktop app governance",
+        "endpoint security",
+        "privacy"
+      ],
+      "source": "daily"
     }
   ]
 }

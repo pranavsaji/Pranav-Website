@@ -655,6 +655,20 @@
         "privacy"
       ],
       "source": "daily"
+    },
+    {
+      "slug": "google-gemini-4-code-theft-testing-environment-credential-2026",
+      "title": "Google's Gemini 4 Code Theft Came Through a Test Environment and One Credential. Audit Yours Before Production",
+      "category": "AI Cybersecurity",
+      "date": "2026-12-31",
+      "topics": [
+        "Google Gemini",
+        "model exfiltration",
+        "credential security",
+        "test environment security",
+        "AI model security"
+      ],
+      "source": "daily"
     }
   ]
 }

@@ -669,6 +669,20 @@
         "AI model security"
       ],
       "source": "daily"
+    },
+    {
+      "slug": "gemini-flash-api-price-doubles-january-2027-model-cost-budget",
+      "title": "Gemini Flash API Prices Doubled Today. Your AI Budget Assumed a Promo Price Was Permanent",
+      "category": "AI",
+      "date": "2027-01-01",
+      "topics": [
+        "Gemini API pricing",
+        "LLM cost management",
+        "model routing",
+        "Gemini Flash",
+        "AI FinOps"
+      ],
+      "source": "daily"
     }
   ]
 }

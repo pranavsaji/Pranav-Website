@@ -683,6 +683,20 @@
         "AI FinOps"
       ],
       "source": "daily"
+    },
+    {
+      "slug": "anthropic-30-day-disclosure-deadline-patch-sla-2027",
+      "title": "Anthropic's 30-Day Disclosure Clock Started January 1. Your 90-Day Patch SLA Is Now Longer Than the Secret",
+      "category": "AI Cybersecurity",
+      "date": "2027-01-02",
+      "topics": [
+        "coordinated vulnerability disclosure",
+        "patch SLA",
+        "AI vulnerability discovery",
+        "OSS Scanner",
+        "open source security"
+      ],
+      "source": "daily"
     }
   ]
 }
